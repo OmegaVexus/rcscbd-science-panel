@@ -242,5 +242,118 @@ export const panels: Panel[] = [
     ]
   }
 ] },
-  { year: "2027-28", label: "2027-2028", sections: [] },
+  { year: "2027-28", label: "2027-2028", sections: [
+  {
+    "title": null,
+    "members": [
+      {
+        "name": "Arib",
+        "role": "Vice President",
+        "alt": "Vice President",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DArib&w=256&q=75"
+      },
+      {
+        "name": "Nazifa",
+        "role": "Asst. General Secretary",
+        "alt": "Asst. General Secretary",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DNazifa&w=256&q=75"
+      },
+      {
+        "name": "Fatiha",
+        "role": "Asst. Organizing Secretary",
+        "alt": "Asst. Organizing Secretary",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DFatiha&w=256&q=75"
+      },
+      {
+        "name": "Wasifa",
+        "role": "Asst. Organizing Secretary",
+        "alt": "Asst. Organizing Secretary",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DWasifa&w=256&q=75"
+      },
+      {
+        "name": "Raksan",
+        "role": "Asst. Organizing Secretary",
+        "alt": "Asst. Organizing Secretary",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DRaksan&w=256&q=75"
+      }
+    ]
+  },
+  {
+    "title": "Joint Secretary",
+    "members": [
+      {
+        "name": "Areeb",
+        "role": "Physics",
+        "alt": "Joint Secretary | Physics",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DAreeb&w=256&q=75"
+      },
+      {
+        "name": "Jawad",
+        "role": "Math",
+        "alt": "Joint Secretary | Math",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DJawad&w=256&q=75"
+      },
+      {
+        "name": "Musa",
+        "role": "Photography",
+        "alt": "Joint Secretary | Photography",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DMusa&w=256&q=75"
+      },
+      {
+        "name": "Ishan",
+        "role": "IT",
+        "alt": "Joint Secretary | IT",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DIshan&w=256&q=75"
+      },
+      {
+        "name": "Misbah",
+        "role": "Graphics",
+        "alt": "Joint Secretary | Graphics",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DMisbah&w=256&q=75"
+      },
+      {
+        "name": "Tuli",
+        "role": "Logistics",
+        "alt": "Joint Secretary | Logistics",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DTuli&w=256&q=75"
+      },
+      {
+        "name": "Adib",
+        "role": "Logistics",
+        "alt": "Joint Secretary | Logistics",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DAdib&w=256&q=75"
+      },
+      {
+        "name": "Tithi",
+        "role": "Public Relations",
+        "alt": "Joint Secretary | Public Relations",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DTithi&w=256&q=75"
+      },
+      {
+        "name": "Hiya",
+        "role": "Public Relations",
+        "alt": "Joint Secretary | Public Relations",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DHiya&w=256&q=75"
+      },
+      {
+        "name": "Maisha",
+        "role": "CW",
+        "alt": "Joint Secretary | CW",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DMaisha&w=256&q=75"
+      },
+      {
+        "name": "Mashrafee",
+        "role": "CW",
+        "alt": "Joint Secretary | CW",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DMashrafee&w=256&q=75"
+      },
+      {
+        "name": "Samara",
+        "role": "Publications",
+        "alt": "Joint Secretary | Publications",
+        "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DSamara&w=256&q=75"
+      }
+    ]
+  }
+] },
 ];
