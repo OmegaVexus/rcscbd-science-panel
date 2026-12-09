@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Panel data lives in src/data/panels.ts, one entry per academic year; the year dropdown reads it, so add a year there. Why: keeps years editable without touching the page.
+- / redirects to /panel/executive-panel; nav links point to the live rcscbd.org pages. Why: only the executive panel page is rebuilt here.

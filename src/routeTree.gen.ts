@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PanelExecutivePanelRouteImport } from './routes/panel/executive-panel'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PanelExecutivePanelRoute = PanelExecutivePanelRouteImport.update({
+  id: '/panel/executive-panel',
+  path: '/panel/executive-panel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/panel/executive-panel': typeof PanelExecutivePanelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/panel/executive-panel': typeof PanelExecutivePanelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/panel/executive-panel': typeof PanelExecutivePanelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/panel/executive-panel'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/panel/executive-panel'
+  id: '__root__' | '/' | '/panel/executive-panel'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PanelExecutivePanelRoute: typeof PanelExecutivePanelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/panel/executive-panel': {
+      id: '/panel/executive-panel'
+      path: '/panel/executive-panel'
+      fullPath: '/panel/executive-panel'
+      preLoaderRoute: typeof PanelExecutivePanelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PanelExecutivePanelRoute: PanelExecutivePanelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
