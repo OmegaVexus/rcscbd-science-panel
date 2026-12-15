@@ -247,6 +247,14 @@ export const panels: Panel[] = [
     "title": null,
     "members": [
       {
+        "name": "Muammar Daiyan Aritro",
+        "role": "President",
+        "alt": "President",
+        "img": "https://www.rcscbd.org/_next/image?url=%2FMedia%2Fpanel-25%2Fnigga.jpg&w=256&q=75",
+        "facebook": "https://www.facebook.com/daiyan.aritro/",
+        "instagram": "https://www.instagram.com/daiyan_aritro/"
+      },
+      {
         "name": "Arib Muhtasim",
         "role": "Vice President",
         "alt": "Vice President",

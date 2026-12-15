@@ -7,19 +7,20 @@ const members: Member[] = panel?.sections.flatMap((s) => s.members) ?? [];
 const byName = (name: string) => members.find((m) => m.name === name);
 
 describe("2027-2028 executive panel", () => {
-  it("holds all 26 submitted members", () => {
+  it("holds all 27 submitted members", () => {
     expect(panel).toBeDefined();
-    expect(members).toHaveLength(26);
-    expect(new Set(members.map((m) => m.name)).size).toBe(26);
+    expect(members).toHaveLength(27);
+    expect(new Set(members.map((m) => m.name)).size).toBe(27);
   });
 
   it("gives the leadership posts to the submitted people", () => {
+    expect(byName("Muammar Daiyan Aritro")?.role).toBe("President");
     expect(byName("Arib Muhtasim")?.role).toBe("Vice President");
     expect(byName("Tasfia Rahman Labiba")?.role).toBe("Vice President");
     expect(byName("Awwab Bin Omar")?.role).toBe("General Secretary");
     expect(byName("Nazifa Zaman")?.role).toBe("Asst. General Secretary");
     expect(byName("Zunairah Zaid")?.role).toBe("Asst. General Secretary");
-    expect(members.some((m) => m.role === "President")).toBe(false);
+    expect(members.filter((m) => m.role === "President")).toHaveLength(1);
   });
 
   it("gives the organizing posts to the submitted people", () => {
