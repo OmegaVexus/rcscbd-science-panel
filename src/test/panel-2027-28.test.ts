@@ -7,43 +7,61 @@ const members: Member[] = panel?.sections.flatMap((s) => s.members) ?? [];
 const byName = (name: string) => members.find((m) => m.name === name);
 
 describe("2027-2028 executive panel", () => {
-  it("holds the 17 announced members", () => {
+  it("holds all 26 submitted members", () => {
     expect(panel).toBeDefined();
-    expect(members).toHaveLength(17);
+    expect(members).toHaveLength(26);
+    expect(new Set(members.map((m) => m.name)).size).toBe(26);
   });
 
-  it("gives the leadership posts to the announced people", () => {
-    expect(byName("Arib")?.role).toBe("Vice President");
-    expect(byName("Nazifa")?.role).toBe("Asst. General Secretary");
-    for (const name of ["Fatiha", "Wasifa", "Raksan"]) {
+  it("gives the leadership posts to the submitted people", () => {
+    expect(byName("Arib Muhtasim")?.role).toBe("Vice President");
+    expect(byName("Tasfia Rahman Labiba")?.role).toBe("Vice President");
+    expect(byName("Awwab Bin Omar")?.role).toBe("General Secretary");
+    expect(byName("Nazifa Zaman")?.role).toBe("Asst. General Secretary");
+    expect(byName("Zunairah Zaid")?.role).toBe("Asst. General Secretary");
+    expect(members.some((m) => m.role === "President")).toBe(false);
+  });
+
+  it("gives the organizing posts to the submitted people", () => {
+    expect(byName("Atia Afsara Arshi")?.role).toBe("Sr. Organizing Secretary");
+    expect(byName("Sharika Tasnim")?.role).toBe("Organizing Secretary");
+    expect(byName("Abdul Majid")?.role).toBe("Organizing Secretary");
+    expect(byName("Ridita Reja")?.role).toBe("Treasurer");
+    for (const name of ["Tasfia Hayat Fatiha", "Mst. Afiath Fatema Chowdhury Wasifa", "Raksan Kader"]) {
       expect(byName(name)?.role).toBe("Asst. Organizing Secretary");
     }
   });
 
-  it("gives each joint secretary the announced portfolio", () => {
+  it("gives each joint secretary the submitted portfolio", () => {
     const portfolios: [string, string][] = [
-      ["Areeb", "Physics"],
-      ["Jawad", "Math"],
-      ["Musa", "Photography"],
-      ["Ishan", "IT"],
-      ["Misbah", "Graphics"],
-      ["Tuli", "Logistics"],
-      ["Adib", "Logistics"],
-      ["Tithi", "Public Relations"],
-      ["Hiya", "Public Relations"],
-      ["Maisha", "CW"],
-      ["Mashrafee", "CW"],
-      ["Samara", "Publications"],
+      ["Mahir Areeb", "Physics"],
+      ["Mohammad Zawad", "Math"],
+      ["Abu Musa Ashyari", "Photography"],
+      ["Masrur Chowdhury Eshan", "IT and Tech"],
+      ["Misbahul Hasan", "Graphics"],
+      ["Zuairia Tuli", "Logistics"],
+      ["Syed Muhammad Adib", "Logistics"],
+      ["Tabassum Akter Tithi", "Public Relations"],
+      ["Jannatul Bakia Hiya", "Public Relations"],
+      ["Farhana Jannat Maisha", "Content Writing"],
+      ["Mashrafee Islam", "Content Writing"],
+      ["Sadia Samara Zaman", "Publications"],
+      ["Iyas Mahrus Khan", "Biology"],
     ];
     for (const [name, role] of portfolios) {
       expect(byName(name)?.role).toBe(role);
     }
   });
 
-  it("keeps the class codes off the shown name and post", () => {
+  it("adds the photography co-executive", () => {
+    expect(byName("Taosif Rahman")?.role).toBe("Co-executive | Photography");
+  });
+
+  it("keeps class codes and private response fields off the cards", () => {
     for (const m of members) {
-      expect(m.name).not.toMatch(/EMDS|EMMS|BMDS|BMMS/);
-      expect(m.role).not.toMatch(/EMDS|EMMS|BMDS|BMMS/);
+      expect(m.name).not.toMatch(/EMDS|EMMS|BMDS|BMMS/i);
+      expect(m.role).not.toMatch(/EMDS|EMMS|BMDS|BMMS/i);
+      expect(Object.keys(m).sort()).toEqual(["alt", "img", "name", "role", ...(m.facebook ? ["facebook"] : []), ...(m.instagram ? ["instagram"] : [])].sort());
     }
   });
 });
