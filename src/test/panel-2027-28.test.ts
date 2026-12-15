@@ -23,6 +23,17 @@ describe("2027-2028 executive panel", () => {
     expect(members.filter((m) => m.role === "President")).toHaveLength(1);
   });
 
+  it("places leadership in the same left-to-right order as the 2026-2027 panel", () => {
+    expect(panel?.sections[0]?.members.map((m) => [m.name, m.role])).toEqual([
+      ["Arib Muhtasim", "Vice President"],
+      ["Muammar Daiyan Aritro", "President"],
+      ["Tasfia Rahman Labiba", "Vice President"],
+      ["Nazifa Zaman", "Asst. General Secretary"],
+      ["Awwab Bin Omar", "General Secretary"],
+      ["Zunairah Zaid", "Asst. General Secretary"],
+    ]);
+  });
+
   it("gives the organizing posts to the submitted people", () => {
     expect(byName("Atia Afsara Arshi")?.role).toBe("Sr. Organizing Secretary");
     expect(byName("Sharika Tasnim")?.role).toBe("Organizing Secretary");

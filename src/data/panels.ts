@@ -247,14 +247,6 @@ export const panels: Panel[] = [
     "title": null,
     "members": [
       {
-        "name": "Muammar Daiyan Aritro",
-        "role": "President",
-        "alt": "President",
-        "img": "https://www.rcscbd.org/_next/image?url=%2FMedia%2Fpanel-25%2Fnigga.jpg&w=256&q=75",
-        "facebook": "https://www.facebook.com/daiyan.aritro/",
-        "instagram": "https://www.instagram.com/daiyan_aritro/"
-      },
-      {
         "name": "Arib Muhtasim",
         "role": "Vice President",
         "alt": "Vice President",
@@ -263,11 +255,12 @@ export const panels: Panel[] = [
         "instagram": "https://www.instagram.com/aribmuhtasim/"
       },
       {
-        "name": "Awwab Bin Omar",
-        "role": "General Secretary",
-        "alt": "General Secretary",
-        "img": "https://www.rcscbd.org/_next/image?url=%2FMedia%2Fpanel-25%2Fawaab.jpg&w=256&q=75",
-        "instagram": "https://www.instagram.com/nahyell/"
+        "name": "Muammar Daiyan Aritro",
+        "role": "President",
+        "alt": "President",
+        "img": "https://www.rcscbd.org/_next/image?url=%2FMedia%2Fpanel-25%2Fnigga.jpg&w=256&q=75",
+        "facebook": "https://www.facebook.com/daiyan.aritro/",
+        "instagram": "https://www.instagram.com/daiyan_aritro/"
       },
       {
         "name": "Tasfia Rahman Labiba",
@@ -284,6 +277,13 @@ export const panels: Panel[] = [
         "img": "https://www.rcscbd.org/_next/image?url=https%3A%2F%2Fplacehold.co%2F400x400%2Fpng%3Ftext%3DNazifa&w=256&q=75",
         "facebook": "https://www.facebook.com/profile.php?id=61597189267502",
         "instagram": "https://www.instagram.com/nazifa_dora/"
+      },
+      {
+        "name": "Awwab Bin Omar",
+        "role": "General Secretary",
+        "alt": "General Secretary",
+        "img": "https://www.rcscbd.org/_next/image?url=%2FMedia%2Fpanel-25%2Fawaab.jpg&w=256&q=75",
+        "instagram": "https://www.instagram.com/nahyell/"
       },
       {
         "name": "Zunairah Zaid",
