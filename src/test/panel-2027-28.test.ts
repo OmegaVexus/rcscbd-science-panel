@@ -69,6 +69,20 @@ describe("2027-2028 executive panel", () => {
     expect(byName("Taosif Rahman")?.role).toBe("Co-executive | Photography");
   });
 
+  it("uses all 26 supplied portraits only in the 2027-2028 panel", () => {
+    const suppliedPortraits = members.filter((m) => m.name !== "Muammar Daiyan Aritro");
+    expect(suppliedPortraits).toHaveLength(26);
+    for (const member of suppliedPortraits) {
+      expect(member.img).toMatch(/^\/__l5e\/assets-v1\/.+\.webp$/);
+    }
+
+    const previousMembers = panels.find((p) => p.year === "2026-27")?.sections.flatMap((s) => s.members) ?? [];
+    expect(previousMembers).toHaveLength(29);
+    for (const member of previousMembers) {
+      expect(member.img).not.toContain("/__l5e/assets-v1/");
+    }
+  });
+
   it("keeps class codes and private response fields off the cards", () => {
     for (const m of members) {
       expect(m.name).not.toMatch(/EMDS|EMMS|BMDS|BMMS/i);
