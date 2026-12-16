@@ -127,14 +127,29 @@ function ExecutivePanel() {
             <>
               <div className="mb-16 grid w-full max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">{row(lead.slice(0, 3))}</div>
               <div className="mb-4 grid w-full max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">{row(lead.slice(3, 6))}</div>
-              {others.map((s, idx) => (
-                <div key={s.title ?? idx} className="flex w-full flex-col items-center">
-                  {s.title && <SectionTitle title={s.title} />}
-                  <div className={`grid w-full grid-cols-1 gap-6 sm:grid-cols-2 ${s.members.length <= 3 ? "max-w-225 md:grid-cols-3" : "lg:grid-cols-4"}`}>
-                    {s.members.map((m) => <MemberCard key={m.name} m={m} />)}
+              {others.map((s, idx) => {
+                const isCurrentOrganizing = panel.year === "2027-28" && s.title === "Organizing Dept." && s.members.length === 7;
+                return (
+                  <div key={s.title ?? idx} className="flex w-full flex-col items-center">
+                    {s.title && <SectionTitle title={s.title} />}
+                    {isCurrentOrganizing ? (
+                      <div className="w-full max-w-5xl">
+                        <div className="mb-8 grid w-full grid-cols-1 gap-6 md:grid-cols-3">{row(s.members.slice(0, 3))}</div>
+                        <div className="mb-6 grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+                          {s.members.slice(3, 6).map((m) => <MemberCard key={m.name} m={m} />)}
+                        </div>
+                        <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+                          {s.members[6] && <MemberCard m={s.members[6]} className="md:col-start-2" />}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className={`grid w-full grid-cols-1 gap-6 sm:grid-cols-2 ${s.members.length <= 3 ? "max-w-225 md:grid-cols-3" : "lg:grid-cols-4"}`}>
+                        {s.members.map((m) => <MemberCard key={m.name} m={m} />)}
+                      </div>
+                    )}
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </>
           )}
         </div>

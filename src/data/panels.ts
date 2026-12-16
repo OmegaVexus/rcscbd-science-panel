@@ -300,18 +300,18 @@ export const panels: Panel[] = [
     "title": "Organizing Dept.",
     "members": [
       {
-        "name": "Atia Afsara Arshi",
-        "role": "Sr. Organizing Secretary",
-        "alt": "Sr. Organizing Secretary",
-        "img": panel2027Photos.arshi,
-        "instagram": "https://www.instagram.com/arshi_afsara"
-      },
-      {
         "name": "Sharika Tasnim",
         "role": "Organizing Secretary",
         "alt": "Organizing Secretary",
         "img": panel2027Photos.sharika,
         "instagram": "https://www.instagram.com/raffodile"
+      },
+      {
+        "name": "Atia Afsara Arshi",
+        "role": "Sr. Organizing Secretary",
+        "alt": "Sr. Organizing Secretary",
+        "img": panel2027Photos.arshi,
+        "instagram": "https://www.instagram.com/arshi_afsara"
       },
       {
         "name": "Abdul Majid",
@@ -358,19 +358,34 @@ export const panels: Panel[] = [
     "title": "Joint Secretary",
     "members": [
       {
+        "name": "Mohammad Zawad",
+        "role": "Olympiads | Math",
+        "alt": "Joint Secretary | Olympiads | Math",
+        "img": panel2027Photos.zawad,
+        "instagram": "https://www.instagram.com/_zaw1d"
+      },
+      {
         "name": "Mahir Areeb",
-        "role": "Physics",
-        "alt": "Joint Secretary | Physics",
+        "role": "Olympiads | Physics",
+        "alt": "Joint Secretary | Olympiads | Physics",
         "img": panel2027Photos.areeb,
         "facebook": "https://www.facebook.com/mahir.areeb.2024",
         "instagram": "https://www.instagram.com/derivativetothe3of_x/"
       },
       {
-        "name": "Mohammad Zawad",
-        "role": "Math",
-        "alt": "Joint Secretary | Math",
-        "img": panel2027Photos.zawad,
-        "instagram": "https://www.instagram.com/_zaw1d"
+        "name": "Iyas Mahrus Khan",
+        "role": "Olympiads | Biology",
+        "alt": "Joint Secretary | Olympiads | Biology",
+        "img": panel2027Photos.iyas,
+        "instagram": "https://www.instagram.com/iyas_khan_mahrus"
+      },
+      {
+        "name": "Masrur Chowdhury Eshan",
+        "role": "IT and Tech",
+        "alt": "Joint Secretary | IT and Tech",
+        "img": panel2027Photos.eshan,
+        "facebook": "https://www.facebook.com/masrur.chowdhury.eshan.2024",
+        "instagram": "https://www.instagram.com/_vexeshan_/"
       },
       {
         "name": "Abu Musa Ashyari",
@@ -380,12 +395,35 @@ export const panels: Panel[] = [
         "instagram": "https://www.instagram.com/_.musaphyr._/"
       },
       {
-        "name": "Masrur Chowdhury Eshan",
-        "role": "IT and Tech",
-        "alt": "Joint Secretary | IT and Tech",
-        "img": panel2027Photos.eshan,
-        "facebook": "https://www.facebook.com/masrur.chowdhury.eshan.2024",
-        "instagram": "https://www.instagram.com/_vexeshan_/"
+        "name": "Tabassum Akter Tithi",
+        "role": "Public Relations",
+        "alt": "Joint Secretary | Public Relations",
+        "img": panel2027Photos.tithi,
+        "facebook": "https://www.facebook.com/share/1A2umSF3cD/",
+        "instagram": "https://www.instagram.com/__.tithi.__00"
+      },
+      {
+        "name": "Jannatul Bakia Hiya",
+        "role": "Public Relations",
+        "alt": "Joint Secretary | Public Relations",
+        "img": panel2027Photos.hiya,
+        "instagram": "https://www.instagram.com/bakia_hiya"
+      },
+      {
+        "name": "Farhana Jannat Maisha",
+        "role": "Content Management",
+        "alt": "Joint Secretary | Content Management",
+        "img": panel2027Photos.maisha,
+        "facebook": "https://www.facebook.com/share/1GHDopfqY4/",
+        "instagram": "https://www.instagram.com/farhana_maisha_"
+      },
+      {
+        "name": "Mashrafee Islam",
+        "role": "Content Management",
+        "alt": "Joint Secretary | Content Management",
+        "img": panel2027Photos.mashrafee,
+        "facebook": "https://www.facebook.com/share/1FgVDqv7Ye/",
+        "instagram": "https://www.instagram.com/mashrafee.archive"
       },
       {
         "name": "Misbahul Hasan",
@@ -412,50 +450,12 @@ export const panels: Panel[] = [
         "instagram": "https://www.instagram.com/_sm.adib_/"
       },
       {
-        "name": "Tabassum Akter Tithi",
-        "role": "Public Relations",
-        "alt": "Joint Secretary | Public Relations",
-        "img": panel2027Photos.tithi,
-        "facebook": "https://www.facebook.com/share/1A2umSF3cD/",
-        "instagram": "https://www.instagram.com/__.tithi.__00"
-      },
-      {
-        "name": "Jannatul Bakia Hiya",
-        "role": "Public Relations",
-        "alt": "Joint Secretary | Public Relations",
-        "img": panel2027Photos.hiya,
-        "instagram": "https://www.instagram.com/bakia_hiya"
-      },
-      {
-        "name": "Farhana Jannat Maisha",
-        "role": "Content Writing",
-        "alt": "Joint Secretary | Content Writing",
-        "img": panel2027Photos.maisha,
-        "facebook": "https://www.facebook.com/share/1GHDopfqY4/",
-        "instagram": "https://www.instagram.com/farhana_maisha_"
-      },
-      {
-        "name": "Mashrafee Islam",
-        "role": "Content Writing",
-        "alt": "Joint Secretary | Content Writing",
-        "img": panel2027Photos.mashrafee,
-        "facebook": "https://www.facebook.com/share/1FgVDqv7Ye/",
-        "instagram": "https://www.instagram.com/mashrafee.archive"
-      },
-      {
         "name": "Sadia Samara Zaman",
         "role": "Publications",
         "alt": "Joint Secretary | Publications",
         "img": panel2027Photos.samara,
         "facebook": "https://www.facebook.com/astvroid",
         "instagram": "https://www.instagram.com/_astvroid/"
-      },
-      {
-        "name": "Iyas Mahrus Khan",
-        "role": "Biology",
-        "alt": "Joint Secretary | Biology",
-        "img": panel2027Photos.iyas,
-        "instagram": "https://www.instagram.com/iyas_khan_mahrus"
       }
     ]
   },

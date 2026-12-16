@@ -44,25 +44,34 @@ describe("2027-2028 executive panel", () => {
     }
   });
 
-  it("gives each joint secretary the submitted portfolio", () => {
-    const portfolios: [string, string][] = [
-      ["Mahir Areeb", "Physics"],
-      ["Mohammad Zawad", "Math"],
-      ["Abu Musa Ashyari", "Photography"],
+  it("orders the organizing department in senior, assistant, and treasurer rows", () => {
+    expect(panel?.sections[1]?.members.map((m) => [m.name, m.role])).toEqual([
+      ["Sharika Tasnim", "Organizing Secretary"],
+      ["Atia Afsara Arshi", "Sr. Organizing Secretary"],
+      ["Abdul Majid", "Organizing Secretary"],
+      ["Tasfia Hayat Fatiha", "Asst. Organizing Secretary"],
+      ["Mst. Afiath Fatema Chowdhury Wasifa", "Asst. Organizing Secretary"],
+      ["Raksan Kader", "Asst. Organizing Secretary"],
+      ["Ridita Reja", "Treasurer"],
+    ]);
+  });
+
+  it("matches the previous panel's joint secretary order and role labels", () => {
+    expect(panel?.sections[2]?.members.map((m) => [m.name, m.role])).toEqual([
+      ["Mohammad Zawad", "Olympiads | Math"],
+      ["Mahir Areeb", "Olympiads | Physics"],
+      ["Iyas Mahrus Khan", "Olympiads | Biology"],
       ["Masrur Chowdhury Eshan", "IT and Tech"],
+      ["Abu Musa Ashyari", "Photography"],
+      ["Tabassum Akter Tithi", "Public Relations"],
+      ["Jannatul Bakia Hiya", "Public Relations"],
+      ["Farhana Jannat Maisha", "Content Management"],
+      ["Mashrafee Islam", "Content Management"],
       ["Misbahul Hasan", "Graphics"],
       ["Zuairia Tuli", "Logistics"],
       ["Syed Muhammad Adib", "Logistics"],
-      ["Tabassum Akter Tithi", "Public Relations"],
-      ["Jannatul Bakia Hiya", "Public Relations"],
-      ["Farhana Jannat Maisha", "Content Writing"],
-      ["Mashrafee Islam", "Content Writing"],
       ["Sadia Samara Zaman", "Publications"],
-      ["Iyas Mahrus Khan", "Biology"],
-    ];
-    for (const [name, role] of portfolios) {
-      expect(byName(name)?.role).toBe(role);
-    }
+    ]);
   });
 
   it("adds the photography co-executive", () => {
