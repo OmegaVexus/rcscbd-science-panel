@@ -1,11 +1,11 @@
-const motifPosition = "absolute -translate-x-1/2 -translate-y-1/2";
+const motifPosition = "science-symbol absolute -translate-y-1/2";
 
 function MathSymbol() {
   return (
     <svg
       viewBox="0 0 120 120"
-      className={`${motifPosition} size-24 fill-primary/25 font-geist sm:size-28`}
-      style={{ left: "50%", top: "14%" }}
+      className={`${motifPosition} science-symbol-left fill-primary/40 font-geist`}
+      style={{ top: "22%" }}
       aria-hidden="true"
     >
       <text x="60" y="82" textAnchor="middle" fontSize="82">
@@ -19,13 +19,13 @@ function AtomSymbol() {
   return (
     <svg
       viewBox="0 0 200 200"
-      className={`${motifPosition} size-44 overflow-visible stroke-primary/25 sm:size-56`}
-      style={{ left: "50%", top: "50%" }}
+      className={`${motifPosition} science-symbol-right overflow-visible stroke-primary/40`}
+      style={{ top: "34%" }}
       fill="none"
       strokeWidth="1.5"
       aria-hidden="true"
     >
-      <g className="spin-slow" style={{ transformOrigin: "100px 100px" }}>
+      <g>
         <ellipse cx="100" cy="100" rx="82" ry="29" />
         <ellipse cx="100" cy="100" rx="82" ry="29" transform="rotate(60 100 100)" />
         <ellipse cx="100" cy="100" rx="82" ry="29" transform="rotate(-60 100 100)" />
@@ -42,8 +42,8 @@ function BiologySymbol() {
   return (
     <svg
       viewBox="0 0 140 220"
-      className={`${motifPosition} size-28 overflow-visible stroke-primary/25 sm:size-36`}
-      style={{ left: "max(12%, calc(50% - 220px))", top: "50%" }}
+      className={`${motifPosition} science-symbol-left overflow-visible stroke-primary/40`}
+      style={{ top: "50%" }}
       fill="none"
       strokeWidth="1.6"
       strokeLinecap="round"
@@ -62,8 +62,8 @@ function ChemistrySymbol() {
   return (
     <svg
       viewBox="0 0 180 220"
-      className={`${motifPosition} size-28 overflow-visible stroke-primary/25 sm:size-36`}
-      style={{ left: "min(88%, calc(50% + 220px))", top: "50%" }}
+      className={`${motifPosition} science-symbol-right overflow-visible stroke-primary/40`}
+      style={{ top: "66%" }}
       fill="none"
       strokeWidth="1.8"
       strokeLinecap="round"
@@ -84,8 +84,8 @@ function ComputerScienceSymbol() {
   return (
     <svg
       viewBox="0 0 160 160"
-      className={`${motifPosition} size-32 stroke-primary/25 sm:size-40`}
-      style={{ left: "50%", top: "85%" }}
+      className={`${motifPosition} science-symbol-left stroke-primary/40`}
+      style={{ top: "78%" }}
       fill="none"
       strokeWidth="1.5"
       strokeLinecap="round"
@@ -107,14 +107,13 @@ function ComputerScienceSymbol() {
 
 export function ScienceBackground() {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--bg-deep)]">
+    <div data-testid="science-background" aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--bg-deep)]">
       <div className="absolute inset-0 science-glow" />
       <MathSymbol />
       <AtomSymbol />
       <BiologySymbol />
       <ChemistrySymbol />
       <ComputerScienceSymbol />
-      <div className="absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[120px]" />
     </div>
   );
 }

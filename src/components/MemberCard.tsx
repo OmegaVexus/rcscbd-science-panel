@@ -10,10 +10,10 @@ const ig = (
 const social =
   "flex h-9 w-9 items-center justify-center rounded-full text-foreground shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)]";
 
-export function MemberCard({ m, className = "", highlight = false }: { m: Member; className?: string; highlight?: boolean }) {
+export function MemberCard({ m, className = "", highlight = false, eager = false, priority = false }: { m: Member; className?: string; highlight?: boolean; eager?: boolean; priority?: boolean }) {
   return (
     <div
-      className={`group relative flex w-full flex-col items-center rounded-2xl border-2 border-white/10 bg-white/5 p-[25px_15px] text-center backdrop-blur-[15px] transition duration-300 hover:-translate-y-1.25 hover:border-primary hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] ${
+      className={`group relative flex w-full flex-col items-center rounded-2xl border-2 border-white/10 bg-white/5 p-[25px_15px] text-center backdrop-blur-[6px] transition duration-300 hover:-translate-y-1.25 hover:border-primary hover:shadow-[0_0_20px_rgba(6,182,212,0.15)] ${
         highlight
           ? "after:absolute after:top-0 after:right-0 after:-z-10 after:h-full after:w-full after:rounded-2xl after:bg-linear-to-br after:from-white/5 after:via-transparent after:to-secondary/10 after:content-['']"
           : ""
@@ -21,7 +21,7 @@ export function MemberCard({ m, className = "", highlight = false }: { m: Member
     >
       <div className="relative mb-4 aspect-square size-27 rounded-full bg-white/10 p-0.5 transition duration-300 group-hover:bg-linear-to-tr group-hover:from-primary group-hover:to-secondary">
         <div className="aspect-square size-26 overflow-hidden rounded-full bg-card">
-          <img alt={m.alt} loading="lazy" width={104} height={104} src={m.img} className="aspect-square size-26 rounded-full object-cover" />
+          <img alt={m.alt} loading={eager ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" width={104} height={104} src={m.img} className="aspect-square size-26 rounded-full object-cover" />
         </div>
       </div>
       <h3 className="mb-2 text-[1.1rem] leading-tight font-bold tracking-wide text-foreground uppercase">{m.name}</h3>

@@ -85,16 +85,16 @@ function ExecutivePanel() {
   const [top, ...others] = panel.sections;
   const lead = top?.members ?? [];
   // On mobile the middle (senior) card of each row shows first.
-  const row = (ms: typeof lead) =>
+  const row = (ms: typeof lead, eager = false) =>
     ms.map((m, i) => (
-      <MemberCard key={m.name} m={m} highlight className={i === 1 ? "order-1 md:order-2 md:-mt-8" : "order-2 md:order-[auto]"} />
+      <MemberCard key={m.name} m={m} highlight eager={eager} priority={eager && i === 1} className={i === 1 ? "order-1 md:order-2 md:-mt-8" : "order-2 md:order-[auto]"} />
     ));
 
   return (
     <div className="dark relative min-h-screen w-full font-sans text-foreground">
       <ScienceBackground />
       <Nav />
-      <section className="relative z-10 flex min-h-screen flex-col items-center px-4 pt-24 pb-20">
+      <section className="panel-content relative z-10 flex min-h-screen flex-col items-center pt-24 pb-20">
         <div className="relative mx-auto flex w-full max-w-300 flex-col items-center">
           <div className="mb-10 animate-[slideUp_0.8s_ease_forwards] text-center">
             <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-black tracking-tighter text-foreground uppercase drop-shadow-[0_0_15px_rgba(0,210,255,0.6)]">
@@ -125,7 +125,7 @@ function ExecutivePanel() {
             </div>
           ) : (
             <>
-              <div className="mb-16 grid w-full max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">{row(lead.slice(0, 3))}</div>
+              <div className="mb-16 grid w-full max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">{row(lead.slice(0, 3), true)}</div>
               <div className="mb-4 grid w-full max-w-5xl grid-cols-1 gap-8 md:grid-cols-3">{row(lead.slice(3, 6))}</div>
               {others.map((s, idx) => {
                 const isCurrentOrganizing = panel.year === "2027-28" && s.title === "Organizing Dept." && s.members.length === 7;

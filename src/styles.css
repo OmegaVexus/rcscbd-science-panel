@@ -75,6 +75,7 @@
 }
 
 :root {
+  --science-rail: clamp(40px, 7vw, 96px);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
@@ -152,6 +153,13 @@
 .science-glow {
   background: radial-gradient(circle at 50% 60%, oklch(0.79 0.15 222 / 12%) 0%, oklch(0.7 0.13 215 / 5%) 40%, transparent 75%);
 }
+.science-symbol {
+  width: calc(var(--science-rail) - 12px);
+  height: calc(var(--science-rail) - 12px);
+}
+.science-symbol-left { left: 6px; }
+.science-symbol-right { right: 6px; }
+.panel-content { padding-inline: calc(var(--science-rail) + 12px); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes floaty { 50% { transform: translateY(-14px); } }
 @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
@@ -173,4 +181,8 @@
     linear-gradient(var(--bg-deep), var(--bg-deep)) padding-box,
     conic-gradient(from var(--cta-angle), transparent, var(--primary) 10%, oklch(1 0 0 / 70%) 20%, var(--primary) 30%, transparent 40%) border-box;
   animation: cta-rotate 3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shiny-cta { animation: none; }
+  .panel-content *, .panel-content *::after { animation: none !important; transition: none !important; }
 }
