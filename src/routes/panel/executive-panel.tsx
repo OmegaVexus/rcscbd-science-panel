@@ -144,7 +144,19 @@ function ExecutivePanel() {
                       </div>
                     ) : (
                       <div className={`grid w-full grid-cols-1 gap-6 sm:grid-cols-2 ${s.members.length <= 3 ? "max-w-225 md:grid-cols-3" : "lg:grid-cols-4"}`}>
-                        {s.members.map((m) => <MemberCard key={m.name} m={m} />)}
+                        {s.members.map((m) => (
+                          <MemberCard
+                            key={m.name}
+                            m={m}
+                            className={panel.year === "2027-28"
+                              ? m.name === "Sadia Samara Zaman"
+                                ? "sm:col-span-2 sm:w-[calc((100%_-_1.5rem)/2)] sm:justify-self-center lg:col-span-4 lg:w-[calc((100%_-_4.5rem)/4)]"
+                                : m.name === "Taosif Rahman"
+                                  ? "sm:col-span-2 sm:w-[calc((100%_-_1.5rem)/2)] sm:justify-self-center md:col-span-1 md:col-start-2 md:w-full"
+                                  : ""
+                              : ""}
+                          />
+                        ))}
                       </div>
                     )}
                   </div>
