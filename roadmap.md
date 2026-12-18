@@ -9,6 +9,6 @@
 - [x] Move all five symbols into side gutters that stay clear of the cards on phones and desktops.
 - [x] Improve portrait loading and reduce costly visual effects without changing panel data.
 - [x] Verify both panel years, narrow screens, and reduced-motion behaviour.
-- [ ] Refine directory typography, card consistency, and section hierarchy while preserving executive data and placements.
-- [ ] Add keyboard-friendly navigation, portrait fallbacks, clear focus states, and safe year selection.
-- [ ] Verify all requested screen widths, both years, refresh, image failure, and reduced motion.
+- [x] Refine directory typography, card consistency, and section hierarchy while preserving executive data and placements.
+- [x] Add keyboard-friendly navigation, portrait fallbacks, clear focus states, and safe year selection.
+- [x] Verify all requested screen widths, both years, refresh, image failure, and reduced motion.
