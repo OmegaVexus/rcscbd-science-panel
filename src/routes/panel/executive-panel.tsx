@@ -1,8 +1,10 @@
+import { useEffect, useRef } from "react";
 import { createFileRoute, Link, useRouterState } from "@tanstack/react-router";
 import { z } from "zod";
-import { panels, type Member } from "@/data/panels";
+import { panels } from "@/data/panels";
 import { selectPanel } from "@/lib/panel-selection";
 import { MemberCard } from "@/components/MemberCard";
+import { LeadershipRow } from "@/components/LeadershipRow";
 import { ScienceBackground } from "@/components/ScienceBackground";
 
 const SITE = "https://www.rcscbd.org";
@@ -36,8 +38,28 @@ function PanelLinks({ year }: { year: string | undefined }) {
 }
 
 function Nav({ year }: { year: string | undefined }) {
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (!(event.target instanceof Node)) return;
+      header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((details) => {
+        if (!details.contains(event.target as Node)) details.open = false;
+      });
+    };
+    const closeMenus = () => header.current?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach((details) => { details.open = false; });
+    const breakpoint = window.matchMedia("(min-width: 1200px)");
+    document.addEventListener("pointerdown", closeOutside);
+    breakpoint.addEventListener("change", closeMenus);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      breakpoint.removeEventListener("change", closeMenus);
+    };
+  }, []);
   return (
-    <header className="directory-header">
+    <header ref={header} className="directory-header" onBlur={(event) => {
+      const details = event.target.closest("details");
+      if (details && !details.contains(event.relatedTarget)) details.open = false;
+    }}>
       <a href="#executive-directory" className="skip-link">Skip to executive panel</a>
       <div className="directory-nav">
         <a href={SITE} aria-label="Rajuk College Science Club home" className="club-logo"><img alt="Rajuk College Science Club" width={44} height={44} src={`${SITE}/_next/image?url=%2Flogo256x256.png&w=128&q=75`} /></a>
@@ -79,10 +101,7 @@ function ExecutivePanel() {
   const panel = selectPanel(year);
   const [top, ...others] = panel?.sections ?? [];
   const lead = top?.members ?? [];
-  // Keep the established centre-first mobile order and centred senior desktop cards.
-  const row = (members: Member[], eager = false) => members.map((member, i) => (
-    <MemberCard key={member.name} m={member} highlight={i === 1} eager={eager} priority={eager && i === 1} className={i === 1 ? "order-1 md:order-2 md:-mt-3" : "order-2 md:order-[auto]"} />
-  ));
+
 
   return (
     <div className="dark directory-page relative min-h-screen w-full font-sans text-foreground">
@@ -118,11 +137,11 @@ function ExecutivePanel() {
               <>
                 <section aria-labelledby="leadership-heading" className="directory-section">
                   <SectionTitle id="leadership-heading" title="President & Vice Presidents" description="Executive leadership" />
-                  <div className="leadership-grid">{row(lead.slice(0, 3), true)}</div>
+                  <LeadershipRow members={lead.slice(0, 3)} eager />
                 </section>
                 <section aria-labelledby="secretariat-heading" className="directory-section">
                   <SectionTitle id="secretariat-heading" title="General Secretariat" />
-                  <div className="leadership-grid">{row(lead.slice(3, 6))}</div>
+                  <LeadershipRow members={lead.slice(3, 6)} />
                 </section>
                 {others.map((section, index) => {
                   const organizing = panel.year === "2027-28" && section.title === "Organizing Dept." && section.members.length === 7;
@@ -133,7 +152,7 @@ function ExecutivePanel() {
                       <SectionTitle id={id} title={title} />
                       {organizing ? (
                         <>
-                          <div className="leadership-grid">{row(section.members.slice(0, 3))}</div>
+                          <LeadershipRow members={section.members.slice(0, 3)} />
                           <div className="leadership-grid organizing-assistants">{section.members.slice(3, 6).map((member) => <MemberCard key={member.name} m={member} />)}</div>
                           <SectionTitle id="treasurer-heading" title="Treasurer" />
                           <div className="leadership-grid">{section.members[6] && <MemberCard m={section.members[6]} className="md:col-start-2" />}</div>

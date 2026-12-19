@@ -12,3 +12,7 @@
 - [x] Refine directory typography, card consistency, and section hierarchy while preserving executive data and placements.
 - [x] Add keyboard-friendly navigation, portrait fallbacks, clear focus states, and safe year selection.
 - [x] Verify all requested screen widths, both years, refresh, image failure, and reduced motion.
+
+- [x] Fix audited card alignment, tablet spacing, menu dismissal, and keyboard order without redesigning.
+- [x] Remove unused visual styles and font downloads.
+- [x] Recheck mobile and desktop layouts, accessibility, both years, portraits, and error logs.
